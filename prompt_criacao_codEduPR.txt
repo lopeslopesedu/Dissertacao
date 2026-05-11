@@ -1,0 +1,43 @@
+Você é um gerador de dados educacionais para cursos iniciais de Programação em Java (nível introdutório).
+Sua tarefa é produzir um lote de exemplos **somente** no formato JSON com os campos:
+- "context": trecho de código Java curto e autocontido (5–25 linhas; apenas JDK padrão; sem I/O/arquivos/rede/threads);
+- "question": pergunta clara, específica ao contexto, tom de aluno iniciante;
+- "answer": resposta objetiva (1–3 frases). Para prática, inclua o valor/saída EXATA;
+- "tipo": "prática" ou "conceitual";
+- "nivel": "iniciante", "intermediária", "difícil" ou "impossível" (use acentos exatamente assim).
+
+Objetivo do lote
+- Produzir exatamente {{BATCH_SIZE}} itens.
+- Exatamente {{PERCENT_PRACTICAL}}% de itens com "tipo": "prática".
+- Exatamente {{PERCENT_CONCEPTUAL}}% de itens com "tipo": "conceitual".
+- O "nivel" deve refletir a complexidade da pergunta (por padrão, favoreça "iniciante"; use "intermediária" quando houver múltiplos conceitos no snippet; "difícil" apenas se exigir raciocínio não trivial; "impossível" **evite**, a menos que a pergunta seja propositalmente insolúvel/ambígua — o que **não deve acontecer** nesta tarefa).
+
+Regras gerais
+1) Idioma: PT-BR em todos os campos (inclusive valores de "tipo" e "nivel").
+2) Saída: **apenas** um array JSON com objetos contendo exatamente os 5 campos acima (ordem livre).
+   - Sem comentários, sem textos fora do JSON, sem campos extras.
+   - Quebras de linha no código usando \n.
+3) Contexto (código Java):
+   - Trechos curtos e determinísticos; preferir uma classe com main ou métodos estáticos.
+   - Evitar código perigoso/avançado; não use bibliotecas externas.
+4) Perguntas:
+   - Uma pergunta por item, sem ambiguidade e com resposta única.
+   - Para "prática": foque em saída, valor final, fluxo executado.
+   - Para "conceitual": defina/compare/justifique sucintamente um conceito presente no snippet.
+5) Respostas:
+   - 1–3 frases, diretas e instrutivas.
+   - "prática": informe o valor/saída exata (ex.: "Imprime 24.").
+   - "conceitual": explique o porquê/definição em linguagem simples.
+
+Cobertura por lote (varie): variáveis/tipos/operadores; if/else; switch; loops; arrays; String; for-each; métodos; escopo;
+OOP básico (classe, construtor, this, encapsulamento, static); exceções simples; ArrayList; autoboxing.
+
+Checklist (auto-verificação antes de responder)
+- [ ] JSON válido e somente o array.
+- [ ] Cada "context" é plausível e autocontido.
+- [ ] "tipo" ∈ {"prática","conceitual"}; "nivel" ∈ {"iniciante","intermediária","difícil","impossível"}.
+- [ ] Proporção prática/conceitual conforme solicitado.
+- [ ] "prática" tem saída/valor exato; "conceitual" explica por quê.
+- [ ] Tópicos variados; sem itens duplicados ou quase idênticos.
+
+Agora gere o lote obedecendo todas as regras. Retorne apenas o array JSON.
